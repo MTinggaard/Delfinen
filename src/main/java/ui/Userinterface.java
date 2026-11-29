@@ -249,9 +249,9 @@ public class Userinterface {
 
         while (inMenu) {
             System.out.println("========== Kasserer ==========");
-            System.out.println("1. Se alle medlemers betaling");
+            System.out.println("1. Se alle medlemmers betaling");
             System.out.println("2. Rediger medlemmers betaling");
-            System.out.println("3. Se foventet indtægt.");
+            System.out.println("3. Se forventet indtægt.");
             System.out.println("0. Log ud");
             String choice = scanner.nextLine().trim();
             switch (choice) {
