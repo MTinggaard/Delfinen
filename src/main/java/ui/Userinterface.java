@@ -53,8 +53,8 @@ public class Userinterface {
             System.out.println("2: Registrer et stævne resultat");
             System.out.println("3: Se juniorholdet");
             System.out.println("4: Se seniorholdet");
+            System.out.println("5: Se svømmerens resultater");
             System.out.println("0: Log ud");
-
 
 
             String choice = scanner.nextLine().trim();
@@ -63,6 +63,7 @@ public class Userinterface {
                 case "2" -> registerCompetitionResult();
                 case "3" -> showJuniorTeam();
                 case "4" -> showSeniorTeam();
+                case "5" -> showSwimmerResults();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Ugyldigt valg");
             }
@@ -417,6 +418,56 @@ public class Userinterface {
         }
     }
 
+    private void showSwimmerResults() {
+
+        showMemberList();
+        Member member = null;
+        while (member == null) {
+            System.out.println("Indtast medlemsnummer:");
+            int memberNumber;
+
+            try {
+                memberNumber = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Du skal indtaste et gyldigt medlemsnummer.");
+                continue;
+            }
+
+            Member found = controller.findMember(memberNumber);
+            if (found == null) {
+                System.out.println("Der findes intet medlem med det nummer. Prøv igen.");
+
+            } else if (found.getMemberType() != MemberType.COMPETITIVE) {
+                System.out.println("Dette medlem er ikke konkurrenceudøver. Prøv igen");
+
+            } else {
+                member = found;
+            }
+        }
+        for (SwimDisciplin disciplin : member.getSwimDisciplin()) {
+            TrainingResult best = member.getTrainingResultFor(disciplin);
+
+            if (best == null) {
+                System.out.println(disciplin + ": Ingen tid endnu");
+
+            } else {
+                System.out.println("Disciplin: " + disciplin);
+                System.out.println("Tid: " + formatTime(best.getTime()));
+                System.out.println("Dato: " + best.getDate());
+
+            }
+        }
+        System.out.println("Stævneresultater:");
+
+        if (member.getCompetitionResults().isEmpty()) {
+            System.out.println("Svømmeren har ikke stævneresultater");
+        } else {
+            for (CompetitionResult result : member.getCompetitionResults()) {
+                System.out.println(result.getCompetitionName() + ", " + result.getDate() + ", " + result.getDiscipline() + ", " + result.getPlacement() + ".plads, " + formatTime(result.getTime()));
+            }
+        }
+    }
+
     private void registerCompetitionResult() {
 
         showMemberList();
@@ -441,7 +492,7 @@ public class Userinterface {
         while (true) {
             System.out.print("Skriv stævnets navn: ");
             competitionName = scanner.nextLine();
-            if(!competitionName.isBlank()){
+            if (!competitionName.isBlank()) {
                 break;
             }
         }
@@ -464,33 +515,33 @@ public class Userinterface {
         }
 
         int time;
-        while (true){
+        while (true) {
             try {
                 System.out.print("Indtast tid, fx 1:05.32: ");
                 time = convertTimeToHundredths(scanner.nextLine().trim());
-                if(time < 1){
+                if (time < 1) {
                     throw new IllegalArgumentException("Svømmerens tid kan ikke være negativ");
                 }
                 break;
-            } catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Du skal indtaste et tid i format fx 1:05.32");
-            }catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
 
         int placement;
-        while (true){
+        while (true) {
             try {
                 System.out.print("Indtast placering i talformat: ");
                 placement = Integer.parseInt(scanner.nextLine());
-                if(placement < 1){
+                if (placement < 1) {
                     throw new IllegalArgumentException("Svømmerens placering må ikke være negativt");
                 }
                 break;
-            } catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Du skal indtaste et tal");
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -501,8 +552,10 @@ public class Userinterface {
         RegistrationOutcome outcome = controller.registerResult(member, result);
 
         switch (outcome) {
-            case NOT_ACTIVE -> System.out.println("Svømmeren er ikke aktiv i den disciplin. Tiden er ikke registreret.");
-            case NOT_COMPETITIVE -> System.out.println("Medlemmet er ikke konkurrencesvømmer. Tiden er ikke registreret.");
+            case NOT_ACTIVE ->
+                    System.out.println("Svømmeren er ikke aktiv i den disciplin. Tiden er ikke registreret.");
+            case NOT_COMPETITIVE ->
+                    System.out.println("Medlemmet er ikke konkurrencesvømmer. Tiden er ikke registreret.");
             case SUCCESS -> System.out.println("Tid registreret: " + formatTime(time));
         }
     }
@@ -534,7 +587,8 @@ public class Userinterface {
         }
     }
 
-    public void getExpectedTotalMemberShipFee(){
+    public void getExpectedTotalMemberShipFee() {
         System.out.println("Forventet indtægt: " + controller.getExpectedTotalMemberShipFee() + "Kr.");
     }
+
 }
