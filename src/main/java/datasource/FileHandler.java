@@ -50,7 +50,7 @@ public class FileHandler {
     private Member parseMember(String line) {
         String[] fields = line.split(";", -1);
 
-        if (fields.length != 6) {
+        if (fields.length != 7) {
             return null;
         }
 
