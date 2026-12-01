@@ -11,21 +11,28 @@ public class Treasurer {
         return member.getMemberShipFee().getPrice();
     }
 
-    public boolean getPaidinfo(Member member){
+    public boolean getPaidinfo(Member member) {
         return member.getMemberShipFee().getPaidInfo();
     }
 
     public boolean setMemberPayed(Member member) {
-                member.getMemberShipFee().setIsPaid();
-                return true;
+        member.getMemberShipFee().setIsPaid();
+        return true;
     }
 
-    public double getExpectedTotalMemberShipFee(){
+    public double getExpectedTotalMemberShipFee() {
         double sumOfMembershipFee = 0;
         for (Member member : swimClub.getMembers()) {
             sumOfMembershipFee += getMembershipFee(member);
         }
 
         return sumOfMembershipFee;
+    }
+
+    public double getAmountOwed(Member member) {
+        if (!getPaidinfo(member)) {
+        return getMembershipFee(member);
+        }
+        else{ return 0; }
     }
 }

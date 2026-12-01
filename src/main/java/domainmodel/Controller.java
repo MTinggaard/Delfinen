@@ -147,4 +147,8 @@ public class Controller {
         return treasurer.getExpectedTotalMemberShipFee();
     }
 
+    public double getAmountOwed(Member member){
+        return treasurer.getAmountOwed(member);
+    }
+
 }

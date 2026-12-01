@@ -259,12 +259,14 @@ public class Userinterface {
             System.out.println("1. Se alle medlemmers betaling");
             System.out.println("2. Rediger medlemmers betaling");
             System.out.println("3. Se forventet indtægt.");
+            System.out.println("4. Se hvem der skylder penge.");
             System.out.println("0. Log ud");
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> showMembershipFees();
                 case "2" -> editPayment();
                 case "3" -> getExpectedTotalMemberShipFee();
+                case "4"-> showMemberWithDebt();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Den kommando kendes ikke");
             }
@@ -597,4 +599,24 @@ public class Userinterface {
         System.out.println("Forventet indtægt: " + controller.getExpectedTotalMemberShipFee() + "Kr.");
     }
 
+    public void showMemberWithDebt() {
+        ArrayList<Member> members = controller.getMemberList();
+
+        if (members.isEmpty()) {
+            System.out.println("Der er ingen registrerede medlemmer");
+        } else {
+            System.out.printf("%-6s %-20s %-10s %-10s%n", "Nr.", "Navn", "Alder", "Skylder");
+            System.out.println("-----------------------------------------------------------");
+
+            for (Member member : members) {
+
+                System.out.printf("%-6d %-20s %-10s %-10s%n",
+                        member.getMemberNumber(),
+                        member.getName(),
+                        member.getAge() + " år",
+                       controller.getAmountOwed(member) + " kr");
+            }
+            System.out.println();
+        }
+    }
 }
