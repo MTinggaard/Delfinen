@@ -149,4 +149,45 @@ class TreasurerTest {
     }
 
 
+    @Test
+    void unpaidSeniorOwesFullPrice() {
+        SwimClub swimClub = new SwimClub("guldbar");
+        Chairman chairman = new Chairman(swimClub);
+        Treasurer treasurer = new Treasurer(swimClub);
+        Member member = chairman.createMember("Senior", LocalDate.now().minusYears(30), MemberType.EXERCISEER, new ArrayList<>());
+
+        assertEquals(1600, treasurer.getAmountOwed(member));
+    }
+
+    @Test
+    void unpaidJuniorOwesFullPrice() {
+        SwimClub swimClub = new SwimClub("guldbar");
+        Chairman chairman = new Chairman(swimClub);
+        Treasurer treasurer = new Treasurer(swimClub);
+        Member member = chairman.createMember("Junior", LocalDate.now().minusYears(15), MemberType.EXERCISEER, new ArrayList<>());
+
+        assertEquals(1000, treasurer.getAmountOwed(member));
+    }
+
+    @Test
+    void unpaidPassiveMemberOwes500() {
+        SwimClub swimClub = new SwimClub("guldbar");
+        Chairman chairman = new Chairman(swimClub);
+        Treasurer treasurer = new Treasurer(swimClub);
+        Member member = chairman.createMember("Passiv", LocalDate.now().minusYears(40), MemberType.PASSIVE, new ArrayList<>());
+
+        assertEquals(500, treasurer.getAmountOwed(member));
+    }
+
+    @Test
+    void paidMemberOwesNothing() {
+        SwimClub swimClub = new SwimClub("guldbar");
+        Chairman chairman = new Chairman(swimClub);
+        Treasurer treasurer = new Treasurer(swimClub);
+        Member member = chairman.createMember("Betalt", LocalDate.now().minusYears(30), MemberType.EXERCISEER, new ArrayList<>());
+
+        treasurer.setMemberPayed(member);
+
+        assertEquals(0, treasurer.getAmountOwed(member));
+    }
 }
