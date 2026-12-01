@@ -15,7 +15,7 @@ import java.util.Scanner;
 public class FileHandler {
     private String fileName;
     private int skippedLineCount;
-    private static final String HEADER = "memberNumber;name;birthdate;memberType;swimDisciplin";
+    private static final String HEADER = "memberNumber;name;birthdate;memberType;swimDisciplin;paid";
 
 
     public FileHandler(String fileName) {
@@ -43,7 +43,7 @@ public class FileHandler {
             }
             csv += swimDisciplins + ";";
         } else csv += "null;";
-
+        csv += member.getMemberShipFee().getPaidInfo() + ";";
         return csv;
     }
 
