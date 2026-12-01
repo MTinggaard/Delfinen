@@ -65,6 +65,7 @@ public class Userinterface {
             System.out.println("3: Se juniorholdet");
             System.out.println("4: Se seniorholdet");
             System.out.println("5: Se svømmerens resultater");
+            System.out.println("6: se top 5 inden for en diciplin");
             System.out.println("0: Log ud");
 
 
@@ -75,10 +76,15 @@ public class Userinterface {
                 case "3" -> showJuniorTeam();
                 case "4" -> showSeniorTeam();
                 case "5" -> showSwimmerResults();
+                case "6" -> showTop5();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Ugyldigt valg");
             }
         }
+    }
+    public void showTop5(){
+        System.out.println("søg efter en diciplin");
+
     }
 
     public void showJuniorTeam() {
@@ -257,7 +263,7 @@ public class Userinterface {
         while (inMenu) {
             System.out.println("========== Kasserer ==========");
             System.out.println("1. Se alle medlemmers betaling");
-            System.out.println("2. Rediger medlemmers betaling");
+            System.out.println("2. set medlemmer til betalt");
             System.out.println("3. Se forventet indtægt.");
             System.out.println("4. Se hvem der skylder penge.");
             System.out.println("0. Log ud");
@@ -408,10 +414,13 @@ public class Userinterface {
                 default -> System.out.println("Ugyldigt valg. Skriv 1, 2, 3 eller 4.");
             }
         }
-        System.out.println("Indtast tid, fx 1:05.32:");
-        int time = convertTimeToHundredths(scanner.nextLine().trim());
+
+        int time = 0;
+
+        time = askResult();
 
         LocalDate date = readDate("Dato (dd-mm-åååå), eller tryk Enter for i dag: ");
+
 
         TrainingResult result = new TrainingResult(disciplin, time, date);
         RegistrationOutcome outcome = controller.registerResult(member, result);
@@ -523,20 +532,7 @@ public class Userinterface {
         }
 
         int time;
-        while (true) {
-            try {
-                System.out.print("Indtast tid, fx 1:05.32: ");
-                time = convertTimeToHundredths(scanner.nextLine().trim());
-                if (time < 1) {
-                    throw new IllegalArgumentException("Svømmerens tid kan ikke være negativ");
-                }
-                break;
-            } catch (NumberFormatException e) {
-                System.out.println("Du skal indtaste et tid i format fx 1:05.32");
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+        time = askResult();
 
         int placement;
         while (true) {
@@ -565,6 +561,20 @@ public class Userinterface {
             case NOT_COMPETITIVE ->
                     System.out.println("Medlemmet er ikke konkurrencesvømmer. Tiden er ikke registreret.");
             case SUCCESS -> System.out.println("Tid registreret: " + formatTime(time));
+        }
+    }
+
+    public int askResult(){
+        int time = 0;
+
+        while(true) {
+            try {
+                System.out.println("Indtast tid, fx 1:05.32:");
+                time = convertTimeToHundredths(scanner.nextLine().trim());
+                return time;
+            } catch (IndexOutOfBoundsException | NumberFormatException e){
+                System.out.println("Ugyldigt input. Prøv igen");
+            }
         }
     }
 
