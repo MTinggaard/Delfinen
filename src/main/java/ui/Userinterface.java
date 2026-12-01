@@ -65,6 +65,7 @@ public class Userinterface {
             System.out.println("3: Se juniorholdet");
             System.out.println("4: Se seniorholdet");
             System.out.println("5: Se svømmerens resultater");
+            System.out.println("6: se top 5 inden for en diciplin");
             System.out.println("0: Log ud");
 
 
@@ -75,10 +76,15 @@ public class Userinterface {
                 case "3" -> showJuniorTeam();
                 case "4" -> showSeniorTeam();
                 case "5" -> showSwimmerResults();
+                case "6" -> showTop5();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Ugyldigt valg");
             }
         }
+    }
+    public void showTop5(){
+        System.out.println("søg efter en diciplin");
+
     }
 
     public void showJuniorTeam() {
@@ -257,7 +263,7 @@ public class Userinterface {
         while (inMenu) {
             System.out.println("========== Kasserer ==========");
             System.out.println("1. Se alle medlemmers betaling");
-            System.out.println("2. Rediger medlemmers betaling");
+            System.out.println("2. set medlemmer til betalt");
             System.out.println("3. Se forventet indtægt.");
             System.out.println("0. Log ud");
             String choice = scanner.nextLine().trim();
