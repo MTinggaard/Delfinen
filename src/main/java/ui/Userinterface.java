@@ -19,27 +19,38 @@ public class Userinterface {
     private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     public void startProgram() {
-        boolean loggedIn = false;
         System.out.println("Velkommen til Delfinen svømmeklub!");
         loadMembers();
         while (running) {
-            System.out.println("Login");
 
-            System.out.print("Brugernavn: ");
-            String username = scanner.nextLine().strip().toLowerCase();
 
-            System.out.print("Password: ");
-            String password = scanner.nextLine().strip();
-            System.out.println();
+            System.out.println("1. Login");
+            System.out.println("2. Luk program");
 
-            controller.setLoggedInUser(username, password);
+            String choice = scanner.nextLine();
+            switch (choice){
+                case "2" -> running = false;
+                case "1" -> {
+                    System.out.println("Login:");
+                    System.out.print("Brugernavn: ");
+                    String username = scanner.nextLine().strip().toLowerCase();
 
-            switch (controller.getLoggedInUser()) {
-                case CHAIRMAN -> showChairmanMenu();
-                case TREASURER -> showTreasurerMenu();
-                case TRAINER -> showTrainerMenu();
-                default -> System.out.println("Ugyldigt login. Prøv igen.");
+                    System.out.print("Password: ");
+                    String password = scanner.nextLine().strip();
+                    System.out.println();
+
+                    controller.setLoggedInUser(username, password);
+
+                    switch (controller.getLoggedInUser()) {
+                        case CHAIRMAN -> showChairmanMenu();
+                        case TREASURER -> showTreasurerMenu();
+                        case TRAINER -> showTrainerMenu();
+                        default -> System.out.println("Ugyldigt login. Prøv igen.");
+                    }
+                }
+                default -> System.out.println("Ugyldigt valg");
             }
+
         }
         saveMembersIfChanged();
     }
@@ -109,18 +120,13 @@ public class Userinterface {
             System.out.println("========== FORMAND ==========");
             System.out.println("1: Opret medlem");
             System.out.println("2: Se alle medlemmer");
-            System.out.println("3: Log ud");
-            System.out.println("0: Stop programmet");
+            System.out.println("0: Log ud");
 
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> createMember();
                 case "2" -> showMemberList();
-                case "3" -> inMenu = false;
-                case "0" -> {
-                    inMenu = false;
-                    running = false;
-                }
+                case "0" -> inMenu = false;
                 default -> System.out.println("Ugyldigt valg");
             }
         }
