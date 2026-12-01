@@ -3,6 +3,7 @@ package ui;
 import domainmodel.*;
 
 import java.io.FileNotFoundException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -16,7 +17,7 @@ public class Userinterface {
     private Scanner scanner = new Scanner(System.in);
     private Controller controller = new Controller();
     private boolean running = true;
-    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     public void startProgram() {
         System.out.println("Velkommen til Delfinen svømmeklub!");
@@ -571,9 +572,13 @@ public class Userinterface {
             try {
                 System.out.println("Indtast tid, fx 1:05.32:");
                 time = convertTimeToHundredths(scanner.nextLine().trim());
+                if (time < 1) {
+                    System.out.println("Tiden skal være større end 0. Prøv igen");
+                    continue;
+                }
                 return time;
             } catch (IndexOutOfBoundsException | NumberFormatException e){
-                System.out.println("Ugyldigt input. Prøv igen");
+                System.out.println("Ugyldigt input. Prøv igen, fx 1:05.32");
             }
         }
     }
