@@ -268,6 +268,7 @@ public class Userinterface {
             System.out.println("2. set medlemmer til betalt");
             System.out.println("3. Se forventet indtægt.");
             System.out.println("4. Se hvem der skylder penge.");
+            System.out.println("5. Start nyt kontigentår.");
             System.out.println("0. Log ud");
             String choice = scanner.nextLine().trim();
             switch (choice) {
@@ -275,6 +276,7 @@ public class Userinterface {
                 case "2" -> editPayment();
                 case "3" -> getExpectedTotalMemberShipFee();
                 case "4"-> showMemberWithDebt();
+                case "5"-> startNewPaymentYear();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Den kommando kendes ikke");
             }
