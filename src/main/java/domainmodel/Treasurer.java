@@ -35,4 +35,11 @@ public class Treasurer {
         }
         else{ return 0; }
     }
+
+    public void startNewFeeYear(){
+        for (Member member : swimClub.getMembers()) {
+            member.getMemberShipFee().resetPaid();
+        }
+
+    }
 }

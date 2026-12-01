@@ -150,5 +150,7 @@ public class Controller {
     public double getAmountOwed(Member member){
         return treasurer.getAmountOwed(member);
     }
-
+    public void startNewFeeYear() {
+        treasurer.startNewFeeYear();
+    }
 }

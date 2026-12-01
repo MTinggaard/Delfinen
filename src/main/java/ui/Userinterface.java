@@ -28,7 +28,7 @@ public class Userinterface {
             System.out.println("2. Luk program");
 
             String choice = scanner.nextLine();
-            switch (choice){
+            switch (choice) {
                 case "2" -> running = false;
                 case "1" -> {
                     System.out.println("Login:");
@@ -82,7 +82,8 @@ public class Userinterface {
             }
         }
     }
-    public void showTop5(){
+
+    public void showTop5() {
         System.out.println("søg efter en diciplin");
 
     }
@@ -266,13 +267,15 @@ public class Userinterface {
             System.out.println("2. set medlemmer til betalt");
             System.out.println("3. Se forventet indtægt.");
             System.out.println("4. Se hvem der skylder penge.");
+            System.out.println("5. Start nyt betalings-år.");
             System.out.println("0. Log ud");
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> showMembershipFees();
                 case "2" -> editPayment();
                 case "3" -> getExpectedTotalMemberShipFee();
-                case "4"-> showMemberWithDebt();
+                case "4" -> showMemberWithDebt();
+                case "5" -> startNewPaymentYear();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Den kommando kendes ikke");
             }
@@ -304,12 +307,7 @@ public class Userinterface {
                 } else {
                     memberType = "Konkurrencesvømmer";
                 }
-                System.out.printf("%-6d %-20s %-10s %-10s %-20s%n",
-                        member.getMemberNumber(),
-                        member.getName(),
-                        member.getAge() + " år",
-                        seniorOrJunior,
-                        memberType);
+                System.out.printf("%-6d %-20s %-10s %-10s %-20s%n", member.getMemberNumber(), member.getName(), member.getAge() + " år", seniorOrJunior, memberType);
             }
             System.out.println();
         }
@@ -317,8 +315,7 @@ public class Userinterface {
 
     public void showMembershipFees() {
         for (Member member : controller.getMemberList()) {
-            System.out.println(member.getName() + " (" + member.getMemberNumber() + "): "
-                    + controller.getMemberShipFee(member) + " kr. har de betalt : " + translatePaid(controller.getPaidInfo(member)));
+            System.out.println(member.getName() + " (" + member.getMemberNumber() + "): " + controller.getMemberShipFee(member) + " kr. har de betalt : " + translatePaid(controller.getPaidInfo(member)));
         }
     }
 
@@ -564,15 +561,15 @@ public class Userinterface {
         }
     }
 
-    public int askResult(){
+    public int askResult() {
         int time = 0;
 
-        while(true) {
+        while (true) {
             try {
                 System.out.println("Indtast tid, fx 1:05.32:");
                 time = convertTimeToHundredths(scanner.nextLine().trim());
                 return time;
-            } catch (IndexOutOfBoundsException | NumberFormatException e){
+            } catch (IndexOutOfBoundsException | NumberFormatException e) {
                 System.out.println("Ugyldigt input. Prøv igen");
             }
         }
@@ -620,13 +617,33 @@ public class Userinterface {
 
             for (Member member : members) {
 
-                System.out.printf("%-6d %-20s %-10s %-10s%n",
-                        member.getMemberNumber(),
-                        member.getName(),
-                        member.getAge() + " år",
-                       controller.getAmountOwed(member) + " kr");
+                System.out.printf("%-6d %-20s %-10s %-10s%n", member.getMemberNumber(), member.getName(), member.getAge() + " år", controller.getAmountOwed(member) + " kr");
             }
             System.out.println();
         }
+    }
+
+    private void startNewPaymentYear() {
+        boolean asking = true;
+        while (asking) {
+            System.out.println("Er du sikker på, at du vil starte et nyt kontingentår? Alle bliver sat til ikke-betalt.");
+            System.out.println("1. Ja");
+            System.out.println("2. Nej");
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1" -> {
+                    controller.startNewFeeYear();
+                    System.out.println("Nyt kontingentår startet. Alle står som ikke-betalt.");
+                    asking = false;
+                }
+                case "2" -> {
+                    System.out.println("Annulleret. Intet er ændret.");
+                    asking = false;
+                }
+                default -> System.out.println("Ugyldigt valg. Skriv 1 eller 2.");
+            }
+        }
+
+
     }
 }

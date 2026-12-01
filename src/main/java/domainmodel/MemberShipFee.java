@@ -39,4 +39,5 @@ public class MemberShipFee {
     public void setIsPaid() {
         this.paid = true;
     }
+    public void resetPaid(){this.paid = false;}
 }
