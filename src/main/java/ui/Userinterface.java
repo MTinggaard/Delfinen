@@ -3,6 +3,7 @@ package ui;
 import domainmodel.*;
 
 import java.io.FileNotFoundException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -16,7 +17,7 @@ public class Userinterface {
     private Scanner scanner = new Scanner(System.in);
     private Controller controller = new Controller();
     private boolean running = true;
-    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     public void startProgram() {
         System.out.println("Velkommen til Delfinen svømmeklub!");
@@ -267,15 +268,13 @@ public class Userinterface {
             System.out.println("2. set medlemmer til betalt");
             System.out.println("3. Se forventet indtægt.");
             System.out.println("4. Se hvem der skylder penge.");
-            System.out.println("5. Start nyt betalings-år.");
             System.out.println("0. Log ud");
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> showMembershipFees();
                 case "2" -> editPayment();
                 case "3" -> getExpectedTotalMemberShipFee();
-                case "4" -> showMemberWithDebt();
-                case "5" -> startNewPaymentYear();
+                case "4"-> showMemberWithDebt();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Den kommando kendes ikke");
             }
@@ -568,9 +567,13 @@ public class Userinterface {
             try {
                 System.out.println("Indtast tid, fx 1:05.32:");
                 time = convertTimeToHundredths(scanner.nextLine().trim());
+                if (time < 1) {
+                    System.out.println("Tiden skal være større end 0. Prøv igen");
+                    continue;
+                }
                 return time;
-            } catch (IndexOutOfBoundsException | NumberFormatException e) {
-                System.out.println("Ugyldigt input. Prøv igen");
+            } catch (IndexOutOfBoundsException | NumberFormatException e){
+                System.out.println("Ugyldigt input. Prøv igen, fx 1:05.32");
             }
         }
     }
