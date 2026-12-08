@@ -11,7 +11,7 @@ import java.util.Scanner;
 import java.time.format.DateTimeFormatter;
 
 import static domainmodel.MemberType.EXERCISEER;
-import static domainmodel.SwimDisciplin.BREASTSTROKE;
+import static domainmodel.SwimDisciplin.*;
 
 public class Userinterface {
     private Scanner scanner = new Scanner(System.in);
@@ -85,9 +85,48 @@ public class Userinterface {
     }
 
     public void showTop5() {
-        System.out.println("søg efter en diciplin");
+        SwimDisciplin valgt = null;
+        System.out.println("vælg en Diciplin");
+        System.out.println("1: crawl");
+        System.out.println("2: bryst");
+        System.out.println("3: rygsvømning");
+        System.out.println("4: buterfly");
+        String choice = scanner.nextLine().trim();
+        switch (choice) {
+            case "1" -> valgt = CRAWL;
+            case "2" -> valgt = BREASTSTROKE;
+            case "3" -> valgt = BACKSTROKE;
+            case "4" -> valgt = BUTTERFLY;
+            default -> System.out.println("du skal skrive et tal");
+        }
+        System.out.println("hvilket hold ville du se");
+        System.out.println("1: Top 5 for junior");
+        System.out.println("2: Top 5 for senior");
+        String choice1 = scanner.nextLine().trim();
+        switch (choice1) {
+            case "1" -> {
+                if (!controller.getTop5Junior(valgt).isEmpty()) {
 
+                for (Member member : controller.getTop5Junior(valgt)) {
+                    SwimResult result = member.getTrainingResultFor(valgt);
+                    System.out.println(member.getName() + ": " + formatTime(result.getTime()) + ": " + result.getDate());
+                }
+                }else{
+                    System.out.println("der er ikke nogle registrert tider inde for denne diciplin");
+                }
+            }
+            case "2" -> { if(!controller.getTop5Senior(valgt).isEmpty()){
+                for (Member member : controller.getTop5Senior(valgt)) {
+                    SwimResult result = member.getTrainingResultFor(valgt);
+                    System.out.println(member.getName() + ": " + formatTime(result.getTime()) + ": " + result.getDate());
+                }}else{
+                System.out.println("der er ikke nogler registrert tider inden for denne diciplin");
+            }
+            }
+            default -> System.out.println("du skal skrive et tal");
+        }
     }
+
 
     public void showJuniorTeam() {
         ArrayList<Member> members = controller.getJuniorMembers();
@@ -275,8 +314,8 @@ public class Userinterface {
                 case "1" -> showMembershipFees();
                 case "2" -> editPayment();
                 case "3" -> getExpectedTotalMemberShipFee();
-                case "4"-> showMemberWithDebt();
-                case "5"-> startNewPaymentYear();
+                case "4" -> showMemberWithDebt();
+                case "5" -> startNewPaymentYear();
                 case "0" -> inMenu = false;
                 default -> System.out.println("Den kommando kendes ikke");
             }
@@ -574,7 +613,7 @@ public class Userinterface {
                     continue;
                 }
                 return time;
-            } catch (IndexOutOfBoundsException | NumberFormatException e){
+            } catch (IndexOutOfBoundsException | NumberFormatException e) {
                 System.out.println("Ugyldigt input. Prøv igen, fx 1:05.32");
             }
         }

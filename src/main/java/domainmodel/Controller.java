@@ -153,4 +153,12 @@ public class Controller {
     public void startNewFeeYear() {
         treasurer.startNewFeeYear();
     }
+
+    public ArrayList<Member>getTop5Junior(SwimDisciplin swimType){
+        return  trainer.getTop5Junior(swimType);
+    }
+    public ArrayList<Member>getTop5Senior(SwimDisciplin swimType){
+        return trainer.getTop5Seniors(swimType);
+    }
+
 }
