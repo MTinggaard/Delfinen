@@ -86,20 +86,20 @@ public class Userinterface {
 
     public void showTop5() {
         SwimDisciplin valgt = null;
-        System.out.println("vælg en Diciplin");
-        System.out.println("1: crawl");
-        System.out.println("2: bryst");
-        System.out.println("3: rygsvømning");
-        System.out.println("4: buterfly");
+        System.out.println("Vælg en Diciplin");
+        System.out.println("1: Crawl");
+        System.out.println("2: Bryst");
+        System.out.println("3: Rygsvømning");
+        System.out.println("4: Butterfly");
         String choice = scanner.nextLine().trim();
         switch (choice) {
             case "1" -> valgt = CRAWL;
             case "2" -> valgt = BREASTSTROKE;
             case "3" -> valgt = BACKSTROKE;
             case "4" -> valgt = BUTTERFLY;
-            default -> System.out.println("du skal skrive et tal");
+            default -> System.out.println("Du skal skrive et tal");
         }
-        System.out.println("hvilket hold ville du se");
+        System.out.println("hvilket hold vil du se");
         System.out.println("1: Top 5 for junior");
         System.out.println("2: Top 5 for senior");
         String choice1 = scanner.nextLine().trim();
@@ -112,7 +112,7 @@ public class Userinterface {
                     System.out.println(member.getName() + ": " + formatTime(result.getTime()) + ": " + result.getDate());
                 }
                 }else{
-                    System.out.println("der er ikke nogle registrert tider inde for denne diciplin");
+                    System.out.println("Der er ikke nogle registrert tider inde for denne diciplin");
                 }
             }
             case "2" -> { if(!controller.getTop5Senior(valgt).isEmpty()){
@@ -120,10 +120,10 @@ public class Userinterface {
                     SwimResult result = member.getTrainingResultFor(valgt);
                     System.out.println(member.getName() + ": " + formatTime(result.getTime()) + ": " + result.getDate());
                 }}else{
-                System.out.println("der er ikke nogler registrert tider inden for denne diciplin");
+                System.out.println("Der er ikke nogle registreret tider inden for den disciplin");
             }
             }
-            default -> System.out.println("du skal skrive et tal");
+            default -> System.out.println("Du skal skrive et tal");
         }
     }
 
@@ -626,7 +626,7 @@ public class Userinterface {
     private void loadMembers() {
         try {
             int count = controller.loadMembers();
-            System.out.println(count + " medlem er indlæst.");
+            System.out.println(count + " medlem(er) er indlæst.");
             int skipped = controller.getSkippedLineCount();
             if (skipped > 0) {
                 System.out.println("Advarsel: " + skipped + " linje(r) i filen kunne ikke læses og er sprunget over.");
